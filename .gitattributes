@@ -1,0 +1,9 @@
+# Retain the exact bytes of the audited source snapshot on checkout.
+*.lean -text
+*.txt -text
+*.sh text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+lean-toolchain text eol=lf
+SHA256SUMS text eol=lf

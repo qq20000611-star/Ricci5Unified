@@ -1,0 +1,44 @@
+import Ricci5.KummerOutsideReduce
+
+/-! # Actual second-order Hölder regularity of the lifted physical field -/
+set_option maxHeartbeats 900000
+noncomputable section
+open Set Filter Topology
+open scoped ContDiff
+namespace Ricci5.Outside
+
+open Kummer Kummer.AxisHeat
+open Kummer.AxisHeat.ProductLattice (tail)
+open ProductAtlas
+open Kummer.CanonicalForm (C2)
+variable [FlatShape] {x y v : E} {t r s a T : ℝ} {p : Torus} {b : Tip}
+
+variable {A B : Site} {u w : E} {P : FiveManifold} {g : G} {U F : Tensor}
+open BaseMetric (lateral height)
+
+variable {R D : J → Field} {j : J} {z : Y}
+
+open AtlasHeat Parametrix
+open Outer (aligned angles drive pulse)
+variable {α c : ℝ} {n : ℕ}
+
+variable {v₀ : Modes n}
+
+variable {S : ℝ} {f : BaseMetric.Path} {c₀ : Collar.Fits S} {W : Tensor}
+open Kummer.PeriodFrame (magnitude)
+open ALE (Spin)
+
+open Kummer.CanonicalForm Kummer.CapMetric CapRead
+variable {q q' : C2} {d : Bool} {n₀ : ALE.Spin} {c₁ : Arc}
+
+theorem second (h : RegularField T α U) (a : 0 < ρ x) (e : t ∈ Icc 0 T)
+    (k : Fraction α) (j : J) : Second T α (component U j) (t,x) := by
+  obtain ⟨A,u,m⟩ := reader a
+  have l : Second T α (A.take U j) (change (slide u x).φ (t,x)) := by
+    change Second _ _ _ ((slide u x).map t)
+    rw [slide_eq]
+    exact h A (t,u) m.openSet e j
+  exact (l.comp (z:=(t,x)) (g:=(slide u x).φ) k (slide u x).smooth).congr
+    ((component_near (z:=(t,x)) a U j).trans (local_view m U j t)).symm
+
+end Ricci5.Outside

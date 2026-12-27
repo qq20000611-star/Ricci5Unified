@@ -1,0 +1,29 @@
+# Lean and Lake
+.lake/
+.lake-*/
+lake-packages/
+build/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+*.c.o
+*.bc
+*.prof
+# Local settings, credentials and generated artifacts
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+.elan/
+.mathlib-cache/
+*.log
+logs/
+*.pem
+*.key
+*.zip
+*.tar.gz
+*.bundle
+__pycache__/

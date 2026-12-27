@@ -1,0 +1,12 @@
+name = "ricci5Geometry"
+version = "0.1.0"
+defaultTargets = ["Ricci5"]
+
+[[require]]
+name = "DifferentialGeometry"
+git = "https://github.com/qinz1yang/differential-geometry.git"
+rev = "13c41a632efb8fbf93101c8a20f2a9214ab33240"
+
+[[lean_lib]]
+name = "Ricci5"
+leanOptions = { autoImplicit = true, weak.linter.mathlibStandardSet = false }
